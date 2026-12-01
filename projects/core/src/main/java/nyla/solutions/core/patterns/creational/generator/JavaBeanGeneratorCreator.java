@@ -13,10 +13,7 @@ import java.beans.PropertyDescriptor;
 import java.lang.reflect.Parameter;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
@@ -134,6 +131,7 @@ public class JavaBeanGeneratorCreator<T> implements Creator<T>
 
         creatorForClassMap.put(Boolean.class.getName(), booleanCreator);
         creatorForClassMap.put(boolean.class.getName(), booleanCreator);
+        creatorForClassMap.put(Instant.class.getName(), Instant::now);
         creatorForClassMap.put(BigDecimal.class.getName(), () -> digits.generateBigDecimal());
         creatorForClassMap.put(java.sql.Time.class.getName(), () -> new java.sql.Time(
                 Calendar.getInstance().getTime().getTime()));

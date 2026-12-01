@@ -5,10 +5,13 @@ import nyla.solutions.core.io.IO;
 import java.util.regex.Pattern;
 
 /**
- * Text editor utility
+ * Text editor utility. This object mainly focuses on replacing characters.
+ * 
  * @author Gregory Green
  */
 public class TextEditor {
+
+
 
     /**
      * Append newline to text
@@ -23,7 +26,7 @@ public class TextEditor {
         if (text == null || text.isEmpty())
             return newline;
 
-        StringBuilder sb = new StringBuilder(text);
+        var sb = new StringBuilder(text);
 
         if (!text.endsWith(newline)) {
             sb.append(newline);
@@ -32,8 +35,9 @@ public class TextEditor {
         return sb.toString();
     }
 
-    public String removeNewLines(String text) {
-        return replace("\r\n", " ", text);
+    public String removeNewLines(String text, String newLineReplication) {
+
+        return text.replaceAll(Pattern.quote("\r\n"), newLineReplication);
     }
 
 
@@ -43,8 +47,8 @@ public class TextEditor {
      * @param s string to replace
      * @return the converted newline
      */
-    public static String newlineToCrLf(String s) {
-        String s1 = s.replaceAll("\\r", "");
+    public String newlineToCrLf(String s) {
+        var s1 = s.replaceAll("\\r", "");
         return s1.replaceAll("\\n", "\r\n");
     }
 
@@ -109,39 +113,6 @@ public class TextEditor {
 
     }
 
-    /**
-     * @param aText the text for convert to
-     * @return the String with initial caps
-     */
-    public String initCaps(String aText) {
-        if (aText == null || aText.isEmpty())
-            return aText;
-
-        //Character character = null;
-        char textChar;
-
-        boolean needInitUpper = true;
-        boolean first = true;
-        StringBuilder results = new StringBuilder();
-
-        for (int i = 0; i < aText.length(); i++) {
-            textChar = aText.charAt(i);
-            if (!Character.isWhitespace(textChar) && needInitUpper) {
-                needInitUpper = false;
-                first = false;
-
-                textChar = Character.toUpperCase(textChar);
-            } else if (!Character.isWhitespace(textChar) && !needInitUpper) {
-                textChar = Character.toLowerCase(textChar);
-            } else if (!first && Character.isWhitespace(textChar)) {
-                needInitUpper = true;
-            }
-
-            results.append(textChar);
-        }//end for
-
-        return results.toString();
-    }
 
     /**
      * Replace the last instance of the regular expression with a given token

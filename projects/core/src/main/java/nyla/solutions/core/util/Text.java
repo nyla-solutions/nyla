@@ -41,6 +41,7 @@ public class Text {
      * TEMPLATE_EXTENSION_PROP_NM = Text.class.getName()+".template.extension"
      */
     public static final String TEMPLATE_EXTENSION_PROP_NM = Text.class.getName() + ".template.extension";
+    private static final TextRandomizer textRandomizer = new TextRandomizer();
 
 
     /**
@@ -149,5 +150,9 @@ public class Text {
 
     public static TextSplitter split() {
         return textSplitter;
+    }
+
+    public static TextRandomizer random() {
+        return textRandomizer;
     }
 }

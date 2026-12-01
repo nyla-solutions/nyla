@@ -4,6 +4,7 @@ import nyla.solutions.core.security.user.data.UserProfile;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -25,6 +26,15 @@ public class ComplexObject
     private List<BigInteger> list;
     private Set<Integer> set;
     private Map<String,String> map;
+    private Instant instant;
+
+    public Instant getInstant() {
+        return instant;
+    }
+
+    public void setInstant(Instant instant) {
+        this.instant = instant;
+    }
 
     public Currency getCurrency() {
         return currency;

@@ -15,10 +15,12 @@ import org.junit.jupiter.api.Test;
 import java.beans.PropertyDescriptor;
 import java.sql.Timestamp;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;
+import java.util.Currency;
 import java.util.Date;
 import java.util.SortedSet;
 
@@ -36,7 +38,8 @@ import static org.mockito.Mockito.when;
 public class JavaBeanGeneratorCreatorTest
 {
 
-	public record Customer(String email, String phone, Date createDate, String firstName, String lastName, String city, String state, String zip, Duration time, MyEnum myEnum, SortedSet<String> sortedSet)
+	public record Customer(String email, String phone, Date createDate, String firstName, String lastName, String city, String state, String zip, Duration time, MyEnum myEnum, SortedSet<String> sortedSet,
+	                       Instant instant, Currency currency)
 	{
 	}
 

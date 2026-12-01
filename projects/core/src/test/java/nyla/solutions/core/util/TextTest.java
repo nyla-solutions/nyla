@@ -25,6 +25,18 @@ public class TextTest
 	private UserProfile userProfile;
 
 
+	@Test
+	void random() {
+		var actual = Text.random().pick("Apples","Oranges");
+		assertThat(actual).containsPattern("Apples|Oranges");
+	}
+
+	@Test
+	void random_null() {
+		assertNull(Text.random().pick());
+		assertNull(Text.random().pick((String) null));
+	}
+
 	@BeforeEach
 	void setUp() {
 		userProfile = JavaBeanGeneratorCreator.of(UserProfile.class).create();

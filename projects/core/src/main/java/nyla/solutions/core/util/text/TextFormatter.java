@@ -996,4 +996,39 @@ public class TextFormatter {
 
         return camelCaseString.toString();
     }
+
+    /**
+     * @param aText the text for convert to
+     * @return the String with initial caps
+     */
+    public String initCaps(String aText) {
+        if (aText == null || aText.isEmpty())
+            return aText;
+
+        //Character character = null;
+        char textChar;
+
+        boolean needInitUpper = true;
+        boolean first = true;
+        StringBuilder results = new StringBuilder();
+
+        for (int i = 0; i < aText.length(); i++) {
+            textChar = aText.charAt(i);
+            if (!Character.isWhitespace(textChar) && needInitUpper) {
+                needInitUpper = false;
+                first = false;
+
+                textChar = Character.toUpperCase(textChar);
+            } else if (!Character.isWhitespace(textChar) && !needInitUpper) {
+                textChar = Character.toLowerCase(textChar);
+            } else if (!first && Character.isWhitespace(textChar)) {
+                needInitUpper = true;
+            }
+
+            results.append(textChar);
+        }//end for
+
+        return results.toString();
+    }
+
 }
