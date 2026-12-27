@@ -61,11 +61,11 @@ public class BeanComparator implements Comparator<Object>, Serializable
     private static final long serialVersionUID = (long) BeanComparator.class.getName()
 			.hashCode();
 
-	public BeanComparator(String aPropertyName, boolean aDescending) {
+	public BeanComparator(String aPropertyName, boolean descending) {
 		this.descending = false;
 		this.propertyName = "";
 		this.setPropertyName(aPropertyName);
-		this.descending = aDescending;
+		this.descending = descending;
 	}
 
     public static BeanComparatorBuilder builder() {
@@ -84,8 +84,8 @@ public class BeanComparator implements Comparator<Object>, Serializable
 		this(aPropertyName, false);
 	}
 
-	public int compare(Object aBean1, Object aBean2) {
-		int results= internalCompare(aBean1, aBean2);
+	public int compare(Object bean1, Object bean2) {
+		int results= internalCompare(bean1, bean2);
 		
 		if(descending)
 			return results * -1;

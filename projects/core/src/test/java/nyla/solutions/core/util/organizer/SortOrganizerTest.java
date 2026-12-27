@@ -37,9 +37,18 @@ class SortOrganizerTest {
     @Test
     void sortByValue() {
         Map<String, UserProfile> map =
-                Map.of("email", UserProfile.builder().build());
+                Map.of("z", UserProfile.builder()
+                                .firstName("Z")
+                        .build(),
+                        "c", UserProfile.builder()
+                                .firstName("c")
+                                .build(),
+                        "a", UserProfile.builder()
+                                .firstName("a")
+                                .build());
+
         var actual = subject.sortByValue(map,BeanComparator.builder()
-                .property("email")
+                .property("firstName")
                 .descending(true)
                 .build());
 
@@ -47,5 +56,20 @@ class SortOrganizerTest {
 
     @Test
     void testSortByJavaBeanProperty() {
+
+        var expectedEmail = "A";
+        Collection<UserProfile> users = List.of(UserProfile.builder()
+                        .email("A")
+                        .build(),
+                UserProfile.builder()
+                        .email("Z")
+                        .build(),
+                UserProfile.builder()
+                        .email(expectedEmail)
+                        .build()
+        );
+
+        var actual = subject.sortByJavaBeanProperty("email",users,false);
+        assertThat(actual.iterator().next().getEmail()).isEqualTo(expectedEmail);
     }
 }
