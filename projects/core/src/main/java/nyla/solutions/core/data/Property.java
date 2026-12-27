@@ -2,12 +2,12 @@ package nyla.solutions.core.data;
 
 
 import nyla.solutions.core.util.Text;
+import nyla.solutions.core.util.text.TextFormatter;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * 
- * 
  * <pre>
  * 
  *  Property is a value object representation of a entity Property with
@@ -15,7 +15,6 @@ import java.io.Serializable;
  * </pre>
  * 
  * @author Gregory Green
- * 
  * @version 1.0
  *  
  */
@@ -26,9 +25,10 @@ Attribute<Key,Value>
 {
     private Value value;
    private Key key;
-   static final long serialVersionUID = Property.class.getName().hashCode();
+   @Serial
+   private static final long serialVersionUID = Property.class.getName().hashCode();
 
-    public Property()
+   public Property()
    {
    }
 
@@ -43,10 +43,13 @@ Attribute<Key,Value>
    {
       this.key = key;
       this.value = value;
-      
    }
 
-   public Object clone() throws CloneNotSupportedException
+    public static <Key,Value extends Serializable> PropertyBuilder<Key,Value> builder() {
+      return new PropertyBuilder<Key,Value>();
+    }
+
+    public Object clone() throws CloneNotSupportedException
    {
       return super.clone();
    }
@@ -86,23 +89,8 @@ Attribute<Key,Value>
    public String getName()
    {
       return Text.format().toString(key);
-
    }
 
-//   /**
-//    * Set property name
-//    * @param name name to set
-//    */
-//   public void setName(String name)
-//   {
-//      if (name == null)
-//      {
-//        name = "";
-//      }
-//
-//     this.name = name.trim();
-//
-//   }
 
    /**
     * 
@@ -132,7 +120,6 @@ Attribute<Key,Value>
     */
    public Key getKey()
    {
-
       return key;
    }
 
@@ -191,15 +178,6 @@ Attribute<Key,Value>
       this.key = key;
    }
 
-//   /**
-//    *
-//    * @param text the text value
-//    */
-//   public void setTextValue(String text)
-//   {
-//      this.setValue(text);
-//   }// --------------------------------------------
-
    /**
     * 
     * @return (String)getValue()
@@ -209,8 +187,23 @@ Attribute<Key,Value>
       return (String)getValue();
    }
 
-   
 
+   public static class PropertyBuilder <Key,Value extends Serializable> {
+      private Key key;
+      private Value value;
 
+      public Property<Key,Value> build() {
+           return new Property<Key,Value>(key, value);
+       }
+
+      public PropertyBuilder<Key,Value> key(Key key) {
+          this.key = key;
+          return this;
+      }
+      public PropertyBuilder<Key,Value> value(Value value) {
+         this.value = value;
+         return this;
+      }
+   }
 }
 

@@ -4,6 +4,7 @@ import nyla.solutions.core.data.Property;
 import nyla.solutions.core.exception.RequiredException;
 import nyla.solutions.core.util.JavaBean;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
@@ -22,8 +23,7 @@ public class SearchOrganizer {
      * @return the single value found
      */
     public <T> T findValueByKeyWithDefault(Map<?, ?> map, Object key,
-                                                  T defaultValue)
-    {
+                                           T defaultValue) {
         if (key == null || map == null)
             return defaultValue;
 
@@ -32,18 +32,17 @@ public class SearchOrganizer {
         if (value == null)
             return defaultValue;
 
-        return (T)value;
+        return (T) value;
     }
 
     /**
      *
      * @param collection the collection
-     * @param text text to find
+     * @param text       text to find
      * @return
      */
     public <T> T findByTextIgnoreCase(Collection<T> collection,
-                                             String text)
-    {
+                                      String text) {
         if (text == null)
             return null;
 
@@ -65,8 +64,7 @@ public class SearchOrganizer {
      * @param aIntegers the list of integers
      * @return true is aInts exist in aIntegers list
      */
-    public boolean isIntegerIn(Integer aInt, Integer[] aIntegers)
-    {
+    public boolean isIntegerIn(Integer aInt, Integer[] aIntegers) {
         if (aIntegers == null || aInt == null)
             return false;
 
@@ -83,8 +81,7 @@ public class SearchOrganizer {
      * @param list the list of strings
      * @return true if aText in aList
      */
-    public boolean isStringIn(String text, String... list)
-    {
+    public boolean isStringIn(String text, String... list) {
         if (text == null)
             return false;
 
@@ -95,14 +92,14 @@ public class SearchOrganizer {
 
         return false;
     }
+
     /**
      * @param objects the object to check
      * @param dataMap the data map
      * @return true if the object's property contains data in test Map
      */
     @SuppressWarnings("unchecked")
-    public <K, V> boolean doesListContainData(Object[] objects, Map<K, V> dataMap)
-    {
+    public <K, V> boolean doesListContainData(Object[] objects, Map<K, V> dataMap) {
         if (objects == null || objects.length == 0)
             return false;
 
@@ -120,24 +117,22 @@ public class SearchOrganizer {
     }
 
     /**
-     * @param aMap  the map
-     * @param aData the key/values to check
+     * @param map  the map
+     * @param dataMap the key/values to check
      * @return true if all data in aData exist in aMap
      */
-    public boolean doesMapContainData(Map<Object, Object> aMap, Map<Object, Object> aData)
-    {
+    public boolean doesMapContainData(Map<?, ?> map, Map<Object, Object> dataMap) {
         // compare with testMap
         Object testMapKey;
-        for (Map.Entry<Object, Object> entry : aData.entrySet()) {
+        for (Map.Entry<Object, Object> entry : dataMap.entrySet()) {
             // get testMap Key
             testMapKey = entry.getKey();
 
             // test if values are equals
 
-            if (
-                    !String.valueOf(aMap.get(testMapKey)).equals(
-                            String.valueOf(entry.getValue()))
-            ) {
+            if (!String.valueOf(map.get(testMapKey))
+                    .equals(
+                            String.valueOf(entry.getValue()))) {
                 // not equal continue skip
                 return false;
             }
@@ -146,14 +141,13 @@ public class SearchOrganizer {
     }
 
     /**
-     * @param aName       the property name
+     * @param name      the property name
      * @param properties the collection of properties
      * @return null if not found, else return matching property
      */
-    public Property findPropertyByName(String aName,
-                                              Collection<Property> properties)
-    {
-        if (aName == null)
+    public <K,V extends Serializable> Property<K,V> findPropertyByName(String name,
+                                                                       Collection<Property<K,V>> properties) {
+        if (name == null)
             throw new IllegalArgumentException(
                     "aName required in Organizer.findPropertyByName");
 
@@ -161,10 +155,10 @@ public class SearchOrganizer {
             throw new IllegalArgumentException(
                     "aProperties required in Organizer.findPropertyByName");
 
-        Property property;
-        for (Property value : properties) {
+        Property<K,V> property;
+        for (var value : properties) {
             property = value;
-            if (aName.equals(property.getName()))
+            if (name.equals(property.getName()))
                 return property;
         }
         return null;
@@ -174,15 +168,14 @@ public class SearchOrganizer {
     /**
      * Find values in map that match a given key
      *
-     * @param <K>   the key type
-     * @param <T>   the map value type
+     * @param <K>  the key type
+     * @param <T>  the map value type
      * @param keys the keys
      * @param map  the map containing the data
      * @return Collection of values
      */
     public <T, K> Collection<T> findMapValuesByKey(Collection<K> keys,
-                                                          Map<K, T> map)
-    {
+                                                   Map<K, T> map) {
         if (keys == null || map == null)
             return null;
 
@@ -193,7 +186,7 @@ public class SearchOrganizer {
 
             value = map.get(key);
 
-            if(value == null)
+            if (value == null)
                 continue;
 
             results.add(value);
