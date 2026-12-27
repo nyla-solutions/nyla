@@ -10,6 +10,7 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.TreeSet;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -20,7 +21,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class BeanComparatorTest
 {
-	
+
+	@Test
+	void builder() {
+		BeanComparator beanComparator = BeanComparator.builder()
+				.property("firstName")
+				.descending(true).build();
+
+		assertThat(beanComparator.getPropertyName()).isEqualTo("firstName");
+		assertThat(beanComparator.isDescending()).isTrue();
+	}
+
 	@Test
 	public void testCompare_descending()
 	{
@@ -56,7 +67,7 @@ public class BeanComparatorTest
 				 beanComparator.sort(unSorted);
 				 assertTrue(unSorted.get(0) == nyla);
 		
-	}//------------------------------------------------
+	}
 	@Test
 	public void testCompare()
 	{

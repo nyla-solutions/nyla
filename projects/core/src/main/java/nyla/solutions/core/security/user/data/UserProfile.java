@@ -38,7 +38,7 @@ implements User, Copier, Comparable<Object>
     */
    public UserProfile()
    {
-   }//--------------------------------------------
+   }
    /**
     * Constructor for UserProfile initializes internal 
     * data settings.

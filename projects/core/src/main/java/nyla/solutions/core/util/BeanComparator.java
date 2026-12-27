@@ -1,5 +1,6 @@
 package nyla.solutions.core.util;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 
@@ -56,7 +57,8 @@ public class BeanComparator implements Comparator<Object>, Serializable
 {
 	private boolean descending;
 	private String propertyName;
-	static final long serialVersionUID = (long) BeanComparator.class.getName()
+	@Serial
+    private static final long serialVersionUID = (long) BeanComparator.class.getName()
 			.hashCode();
 
 	public BeanComparator(String aPropertyName, boolean aDescending) {
@@ -65,6 +67,10 @@ public class BeanComparator implements Comparator<Object>, Serializable
 		this.setPropertyName(aPropertyName);
 		this.descending = aDescending;
 	}
+
+    public static BeanComparatorBuilder builder() {
+        return new BeanComparatorBuilder();
+    }
 
 	public boolean isDescending() {
 		return this.descending;
@@ -120,25 +126,56 @@ public class BeanComparator implements Comparator<Object>, Serializable
 		}
 	}
 
+	/**
+	 *
+	 * @return the property the compare
+	 */
 	public String getPropertyName() {
 		return this.propertyName;
 	}
 
-	public void setPropertyName(String aProperyName) {
-		this.propertyName = aProperyName;
+	/**
+	 *
+	 * @param propertyName the property to sort
+	 */
+	public void setPropertyName(String propertyName) {
+		this.propertyName = propertyName;
 	}
 
-	public List<?> sort(Collection<?> aCollection) {
-		Object list = null;
-		if (aCollection instanceof List) {
-			list = (List<?>) aCollection;
-		} else {
-			list = new ArrayList<Object>(aCollection);
-		}
+	/**
+	 *
+	 * @param collection the collection to sort
+	 * @return the sorted collection
+	 */
+	public List<?> sort(Collection<?> collection) {
+		var list = new ArrayList<Object>(collection);
 
-		Collections.sort((List<?>) list, this);
+		list.sort(this);
 
 		return (List<?>) list;
+	}
+
+	/**
+	 * Builder for the BeanComparator
+	 */
+	public static class BeanComparatorBuilder{
+
+		private String propertyName;
+		private boolean descending;
+
+        public BeanComparatorBuilder property(String propertyName) {
+			this.propertyName = propertyName;
+            return this;
+        }
+
+		public BeanComparatorBuilder descending(boolean isDescending) {
+			this.descending = isDescending;
+			return this;
+		}
+
+        public BeanComparator build() {
+            return new BeanComparator(this.propertyName, this.descending);
+        }
 	}
 }
 
