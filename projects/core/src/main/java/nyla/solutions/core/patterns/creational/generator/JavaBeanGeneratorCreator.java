@@ -167,10 +167,18 @@ public class JavaBeanGeneratorCreator<T> implements Creator<T>
     @Override
     public T create()
     {
+        return create(new HashSet<>());
+    }
+
+    private T create(Set<Class<?>> creationPath)
+    {
+        if (!creationPath.add(creationClass))
+            return null;
+
         try
         {
             if(java.lang.Record.class.isAssignableFrom(creationClass))
-                return createFromRecord(creationClass);
+                return createFromRecord(creationPath);
 
             T obj = ClassPath.newInstance(creationClass);
 
@@ -229,7 +237,7 @@ public class JavaBeanGeneratorCreator<T> implements Creator<T>
                     else if (!clz.getName().startsWith("java.") && (mustGenerateNestedAll || (generateNestedClassSet != null && generateNestedClassSet.contains(clz))))
                     {
                         JavaBeanGeneratorCreator<?> javaBeanGeneratorCreator = this.cloneForClass(clz);
-                        JavaBean.setProperty(obj, property, javaBeanGeneratorCreator.create(), throwExceptionForMissingProperty);
+                        JavaBean.setProperty(obj, property, javaBeanGeneratorCreator.create(creationPath), throwExceptionForMissingProperty);
                     }
                     else
                     {
@@ -256,10 +264,14 @@ public class JavaBeanGeneratorCreator<T> implements Creator<T>
         {
             throw new RuntimeException(e.getMessage(), e);
         }
+        finally
+        {
+            creationPath.remove(creationClass);
+        }
 
     }
 
-    private T createFromRecord(Class<T> creationClass) {
+    private T createFromRecord(Set<Class<?>> creationPath) {
 
         var constructors = creationClass.getConstructors();
 
@@ -277,13 +289,10 @@ public class JavaBeanGeneratorCreator<T> implements Creator<T>
 
             creator = determineCreator(parameterType, parameter.getName());
 
-
-            if(creator == null && !parameterType.getName().startsWith("java.") && (mustGenerateNestedAll || (generateNestedClassSet != null && generateNestedClassSet.contains(parameterType)))) {
-                creator = this.cloneForClass(parameterType);
-            }
-
             if(creator != null)
                 args[i] = creator.create();
+            else if(!parameterType.getName().startsWith("java.") && (mustGenerateNestedAll || (generateNestedClassSet != null && generateNestedClassSet.contains(parameterType))))
+                args[i] = this.cloneForClass(parameterType).create(creationPath);
             else
             {
                 args[i] = ClassPath.newInstance(parameterType);
