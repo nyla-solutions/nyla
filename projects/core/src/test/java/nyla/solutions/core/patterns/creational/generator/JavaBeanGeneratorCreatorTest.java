@@ -265,6 +265,37 @@ public class JavaBeanGeneratorCreatorTest
 		assertThat(actual.nestedRecord().email()).isNotEmpty();
 	}
 
+	public record Employee(String id, Employee manager) {}
+
+	@Test
+	void given_selfReferencingRecord_when_create_then_stopAtManager() {
+		var employee = JavaBeanGeneratorCreator.of(Employee.class).create();
+
+		assertThat(employee.id()).isNotEmpty();
+		assertThat(employee.manager()).isNull();
+	}
+
+	@Test
+	void given_customManagerCreator_when_create_then_useManager() {
+		var manager = new Employee("manager", null);
+		var employee = JavaBeanGeneratorCreator.of(Employee.class)
+				.creatorForProperty("manager", () -> manager).create();
+
+		assertThat(employee.manager()).isSameAs(manager);
+	}
+
+	public record Team(Member first, Member second) {}
+	public record Member(Team team) {}
+
+	@Test
+	void given_indirectCycle_when_create_then_generateBothSiblings() {
+		var team = JavaBeanGeneratorCreator.of(Team.class).create();
+
+		assertThat(team.first()).isNotSameAs(team.second());
+		assertThat(team.first().team()).isNull();
+		assertThat(team.second().team()).isNull();
+	}
+
 	@Test
 	public void test_nested_function_creation()
 	{
